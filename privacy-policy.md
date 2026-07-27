@@ -2,8 +2,9 @@
 
 Hosted at `https://fazle1337-del.github.io/macro-forgefit-privacy/` via
 GitHub Pages (repo `fazle1337-del/macro-forgefit-privacy`, root of `main`).
-`index.html` is generated from this markdown — **edit this file first, then
-re-generate the HTML**, so the two never drift apart.
+`index.html` is a hand-maintained HTML mirror of this markdown (there is no
+generator script) — **edit both in the same commit**, so the two never
+drift apart.
 
 **Last updated:** 2026-07-27
 
@@ -11,10 +12,12 @@ re-generate the HTML**, so the two never drift apart.
 
 The developer does not collect, transmit, or sell any of your data. Your
 food/macro data is either kept entirely on your device, or sent only to a
-destination **you** explicitly choose and control. The one exception is
-advertising: the free (Android) version shows ads served by Google AdMob,
-which collects your advertising ID to do so — see "Advertising" below. An
-optional subscription removes ads entirely.
+destination **you** explicitly choose and control. There are two
+exceptions: advertising (the free Android version shows ads served by
+Google AdMob, which collects your advertising ID — see "Advertising"
+below) and voice commands, if you use them (your device's speech
+recognizer sends audio to Google to transcribe it — see "Voice commands"
+below). An optional one-time purchase removes ads entirely.
 
 ## What data the app handles, and where it goes
 
@@ -53,37 +56,52 @@ share sheet, or (self-hosted mode only) push a backup to a Gitea/GitHub
 repository you configure yourself. Either way, the destination is entirely
 your choice.
 
+**Voice commands** (optional — tap the microphone button, or enable the
+"wake word" setting): when you use voice commands, your device's built-in
+speech recognizer (Google's cloud speech-to-text service, via the Android
+WebView/Chrome "Web Speech API") records and transmits your speech to
+Google to convert it to text. This happens per use, or continuously while
+the app is in the foreground if you've turned the optional wake-word
+listening mode on in Settings. No audio is sent anywhere if you don't use
+voice commands at all — the microphone permission is otherwise unused. The
+app's spoken responses (text-to-speech) are produced by your device's own
+installed voices; in the Android app this happens entirely on-device.
+
 ## Advertising (Android app, free tier only)
 
 The Android app shows a small banner ad, served by **Google AdMob**, unless
-you have an active "remove ads" subscription. AdMob collects your device's
-advertising ID and uses it (along with standard mobile ad signals) to serve
-and measure ads, per
+you've made the one-time "remove ads" purchase. AdMob collects your
+device's advertising ID and uses it (along with standard mobile ad
+signals) to serve and measure ads, per
 [Google's advertising and analytics policy](https://policies.google.com/technologies/partner-sites).
 Before showing any ad, the app requests your consent via Google's User
 Messaging Platform where required (e.g. under GDPR); you can decline, in
 which case only non-personalized ads (or none) are shown depending on your
 region and choice.
 
-This is the **only** third-party SDK in this app that collects any data. It
-is not enabled at all — no SDK is initialized, no ID is collected — once
-you subscribe to remove ads, and it never runs at all in Standalone mode's
-own data (foods/log/photos) or in the browser/web version of this app.
+Aside from the voice-command speech recognition above, this is the **only**
+third-party SDK in this app that collects any data. AdMob is not enabled at
+all — no SDK is initialized, no ID is collected — once you make the
+remove-ads purchase. It never touches your own data (foods/log/photos) in
+either mode, and it never runs at all in the browser/web version of this
+app.
 
-## Payment (remove-ads subscription)
+## Payment (remove-ads purchase)
 
-The optional "remove ads" subscription is billed entirely through **Google
-Play's own billing system**. The developer never receives or stores your
-payment details — Google handles all payment information directly, per
+The optional "remove ads" purchase is a **one-time purchase, not a
+subscription** — pay once, ads are gone for good on that account. It's
+billed entirely through **Google Play's own billing system**. The
+developer never receives or stores your payment details — Google handles
+all payment information directly, per
 [Google Play's own policies](https://play.google/developer-content-policy/).
-The app only learns whether the subscription is active, not any payment
+The app only learns whether the purchase is active, not any payment
 detail.
 
 ## What the developer does NOT do
 
 - No analytics, tracking, or crash-reporting SDKs.
 - No advertising SDK of the developer's own — AdMob above is Google's, used
-  only to display ads, and is entirely absent for ad-free subscribers.
+  only to display ads, and is entirely absent once you've removed ads.
 - No user accounts held by the developer.
 - No payment information ever reaches the developer.
 - No data of any kind is collected, stored, or shared by the developer

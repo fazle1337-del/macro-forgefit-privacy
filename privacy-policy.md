@@ -6,14 +6,15 @@ GitHub Pages (repo `fazle1337-del/macro-forgefit-privacy`, root of `main`).
 generator script) — **edit both in the same commit**, so the two never
 drift apart.
 
-**Last updated:** 2026-07-27
+**Last updated:** 2026-12-14
 
 ## Summary
 
-The developer does not collect, transmit, or sell any of your data. Your
+The developer does not sell your data and keeps no copy of your food log or photos. Your
 food/macro data is either kept entirely on your device, or sent only to a
-destination **you** explicitly choose and control. There are two
-exceptions: advertising (the free Android version shows ads served by
+destination **you** explicitly choose and control. There are three
+exceptions: the optional AI features, which pass what you submit through the
+developer's relay to an AI provider (see "AI features" below); advertising (the free Android version shows ads served by
 Google AdMob, which collects your advertising ID — see "Advertising"
 below) and voice commands, if you use them (your device's speech
 recognizer sends audio to Google to transcribe it — see "Voice commands"
@@ -47,9 +48,23 @@ stored only on your device (standalone) or encrypted on your own server
 
 **Nutrition label scanning**: photos you take of nutrition labels are
 processed for text recognition entirely on-device (Google ML Kit, in the
-Android app) or in your browser (Tesseract.js, on the web app). Photos are
+Android app) or in your browser (Tesseract.js, on the web app). These photos are
 never uploaded anywhere unless you explicitly use the Open Food Facts
-contribution feature above.
+contribution feature above (AI Scan, described below, is separate).
+
+**AI features** (optional, only when you tap the button): two features send
+data through a relay run by the developer (a Cloudflare Worker), which passes
+it on to an AI provider. **AI Scan** sends the meal photo you chose. **AI
+nutrition search**, offered when a barcode is not found (Android only), sends
+the barcode number and the product name you typed, and the provider searches
+the web with them. The providers are Google (Gemini) and Anthropic (Claude),
+and they handle that data under their own terms. To check the request is from
+the genuine app and to enforce usage limits, the relay also receives a Google
+Play Integrity token, a random ID created by the app, and your IP address. It
+does not store your photos, barcodes or product names; it keeps usage counters
+against the random ID and a scrambled (hashed) form of the IP address, which
+expire automatically. If you enter your own Gemini API key, AI Scan can send
+the photo straight to Google instead.
 
 **Backups**: the app can export your data as a file via your device's normal
 share sheet, or (self-hosted mode only) push a backup to a Gitea/GitHub
@@ -104,8 +119,8 @@ detail.
   only to display ads, and is entirely absent once you've removed ads.
 - No user accounts held by the developer.
 - No payment information ever reaches the developer.
-- No data of any kind is collected, stored, or shared by the developer
-  themselves.
+- Apart from the usage counters described under "AI features", the developer
+  stores no data about you.
 
 ## Data deletion
 
